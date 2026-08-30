@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkApex - Cheksiz Havolalar va Reklama Tizimi</title>
+    <style>
+        :root {
+            --bg-color: #080c14;
+            --card-bg: #111827;
+            --accent-color: #00ffcc;
+            --text-color: #ffffff;
+            --shadow-glow: 0 0 15px rgba(0, 255, 204, 0.4);
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-color);
+            box-shadow: var(--shadow-glow);
+            object-fit: cover;
+            margin-top: 20px;
+        }
+        h1 { font-size: 26px; margin: 15px 0 5px; color: var(--accent-color); text-shadow: var(--shadow-glow); }
+        .bio { font-size: 14px; color: #94a3b8; margin-bottom: 30px; line-height: 1.5; }
+        
+        /* 📢 DYNAMIC REKLAMA MAYDONI */
+        .ad-banner {
+            background: linear-gradient(135deg, #ff0055, #7000ff);
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(255, 0, 85, 0.4);
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s;
+        }
+        .ad-banner:active { transform: scale(0.98); }
+
+        /* Silkalar ro'yxati */
+        .links-container { width: 100%; }
+        .link-card {
+            background-color: var(--card-bg);
+            padding: 18px;
+            margin: 14px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+            display: block;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .link-card:active {
+            border-color: var(--accent-color);
+            transform: scale(0.98);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* 🔑 Yashirin Admin qismi (Hech kim sezmaydigan nuqta) */
+        .secret-btn {
+            margin-top: 60px;
+            opacity: 0.05;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 10px;
+        }
+        .admin-panel {
+            display: none;
+            background: #1f2937;
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 20px;
+            border: 1px solid #ef4444;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .admin-panel h3 { margin-top: 0; color: #ef4444; }
+        input, button {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        input { background: #374151; color: white; border: 1px solid #4b5563; }
+        input:focus { border-color: var(--accent-color); outline: none; }
+        button { background: var(--accent-color); color: #000; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        button:active { background: #00ccaa; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Profil ma'lumotlari -->
+    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=200&auto=format&fit=crop" alt="Robototexnika" class="profile-img">
+    <h1>LinkApex</h1>
+    <p class="bio">Instagram 5 ta havola berdi? Bizda 1000 ta! Robototexnika olamiga xush kelibsiz 🤖⚙️</p>
+
+    <!-- 📢 REKLAMA MAYDONI (Buni faqat siz admin paneldan o'zgartirasiz) -->
+    <a href="https://t.me/shaxsiy_kanal" id="adSpace" class="ad-banner" target="_blank">
+        🚀 PREMIUM ROBOTOTEXNIKA KURSI — RO'YXATDAN UTING!
+    </a>
+
+    <!-- Silkalar (Mingtagacha ko'paytirishingiz mumkin) -->
+    <div class="links-container" id="linksList">
+        <a href="https://youtube.com" class="link-card" target="_blank">🤖 Bizning YouTube Darsliklar</a>
+        <a href="https://github.com" class="link-card" target="_blank">📦 Tekin Kodlar va Sxemalar (GitHub)</a>
+        <a href="https://t.me" class="link-card" target="_blank">💬 Telegram Muhokama Guruhi</a>
+        <a href="https://instagram.com" class="link-card" target="_blank">📸 Instagram Asosiy Sahifa</a>
+    </div>
+
+    <!-- 🔑 Yashirin nuqta (Admin panelga kirish) -->
+    <button class="secret-btn" onclick="openAdmin()">.</button>
+
+    <!-- Admin Panel oynasi -->
+    <div class="admin-panel" id="adminPanel">
+        <h3>🔒 LinkApex Admin Panel</h3>
+        <input type="password" id="apiCode" placeholder="Maxfiy API kodni kiriting">
+        <button onclick="verifyAndAction()">Tizimga kirish</button>
+        
+        <div id="adminControls" style="display:none; margin-top:15px;">
+            <h4 style="margin-bottom: 5px; color: #00ffcc;">Reklamani o'zgartirish:</h4>
+            <input type="text" id="newAdText" placeholder="Yangi reklama matni">
+            <input type="text" id="newAdLink" placeholder="Yangi reklama silkasi (https://...)">
+            <button onclick="saveAd()" style="background:#ef4444; color:white;">Reklamani Yangilash</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ⚙️ SIZNING MAXFIY API KODINGIZ
+    const MAXFIY_API = "ROBO_BOSS_777_SECRET";
+
+    // Sahifa yuklanganda saqlangan reklamani xotiradan olish
+    window.onload = function() {
+        if(localStorage.getItem('adText')) {
+            document.getElementById('adSpace').innerText = localStorage.getItem('adText');
+            document.getElementById('adSpace').href = localStorage.getItem('adLink');
+        }
+    }
+
+    function openAdmin() {
+        let panel = document.getElementById('adminPanel');
+        panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function verifyAndAction() {
+        let kiritilganKod = document.getElementById('apiCode').value;
+        if(kiritilganKod === MAXFIY_API) {
+            document.getElementById('adminControls').style.display = 'block';
+            alert("Xush kelibsiz, Boss! API tasdiqlandi.");
+        } else {
+            alert("Xato kod! Kirish taqiqlandi.");
+        }
+    }
+
+    function saveAd() {
+        let txt = document.getElementById('newAdText').value;
+        let lnk = document.getElementById('newAdLink').value;
+        
+        if(txt && lnk) {
+            // Telefon xotirasiga (LocalStorage) saqlash
+            localStorage.setItem('adText', txt);
+            localStorage.setItem('adLink', lnk);
+            
+            // Sahifadagi reklamani darhol yangilash
+            document.getElementById('adSpace').innerText = txt;
+            document.getElementById('adSpace').href = lnk;
+            
+            alert("Reklama muvaffaqiyatli saqlandi!");
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('adminControls').style.display = 'none';
+            document.getElementById('apiCode').value = '';
+        } else {
+            alert("Iltimos, barcha maydonlarni to'ldiring!");
+        }
+    }
+</script>
+
+</body>
+</html>
